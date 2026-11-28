@@ -51,4 +51,48 @@
   }
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  // Work page arrangement like the reference: same order, filters, category labels
+  var REF = [["smart-portfolio","events","Portfolio 2025"],["rui-brew","branding","Branding · Case study"],["splasho","branding","Branding"],["clarena","social","Branding & social media"],["smart-vision","social","Social media & events"],["svs-events","events","Event branding"],["soul-fitness","social","Social media"],["essse-caffe","print","Branding & print"],["logo-brand","branding","Branding"],["el-ghazal","print","Branding & print"],["jabal-altair","branding","Branding · Graduation project"],["food-social","social","Social media"],["educational-center","social","Social media"],["leading-gulf","social","Social media"],["real-estate","social","Social media"],["pink-october","social","Social media"],["oct-war","social","Social media"],["art-photo","art","Art"],["sketches","art","Art"],["intrip-logo","branding","Logo"],["safe-zone","print","Print"]];
+  var REFAR = {branding:"الهوية البصرية",social:"سوشيال ميديا",print:"المطبوعات",events:"فعاليات",art:"فن"};
+  var FIL = [["all","All","الكل"],["branding","Branding","الهوية البصرية"],["social","Social media","سوشيال ميديا"],["print","Print","المطبوعات"],["events","Events","فعاليات"],["art","Art","فن"]];
+  var wg = document.querySelector(".v-work .pgrid");
+  if (wg) {
+    var by = {};
+    [].forEach.call(wg.querySelectorAll(".pcard"), function (a) {
+      var href = a.getAttribute("href") || "";
+      var sl = href.indexOf("#p-") === 0 ? href.slice(3) : href.replace(/\/$/, "");
+      by[sl] = a;
+    });
+    REF.forEach(function (r) {
+      var a = by[r[0]];
+      if (!a) return;
+      a.setAttribute("data-cat", r[1]);
+      var p = a.querySelector(".pad");
+      if (p) { p.setAttribute("data-ken", r[2]); p.setAttribute("data-kar", REFAR[r[1]]); }
+      wg.appendChild(a);
+    });
+    var bar = document.createElement("div");
+    bar.className = "tfilters";
+    FIL.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tfbtn" + (i ? "" : " on");
+      b.setAttribute("data-f", f[0]); b.setAttribute("data-en", f[1]); b.setAttribute("data-ar", f[2]);
+      b.addEventListener("click", function () {
+        [].forEach.call(bar.children, function (x) { x.classList.toggle("on", x === b); });
+        [].forEach.call(wg.querySelectorAll(".pcard"), function (c) {
+          c.style.display = f[0] === "all" || c.getAttribute("data-cat") === f[0] ? "" : "none";
+        });
+      });
+      bar.appendChild(b);
+    });
+    wg.parentNode.insertBefore(bar, wg);
+    var paintF = function () {
+      var ar = document.documentElement.lang === "ar";
+      [].forEach.call(bar.children, function (b) { b.textContent = b.getAttribute(ar ? "data-ar" : "data-en"); });
+    };
+    paintF();
+    new MutationObserver(paintF).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    paint();
+  }
 })();
