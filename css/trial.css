@@ -1,59 +1,36 @@
-/* Trial only. Boxed project cards with a short blurb, and a slow moving circle behind the hero photo. */
-.pcard {
-  background: #fff !important;
-  border: 1px solid #e7e1d6;
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(27, 61, 90, 0.08) !important;
-  padding: 10px 10px 14px;
-  display: flex !important;
-  flex-direction: column;
-  transition: box-shadow 0.3s, border-color 0.3s;
-}
-.pcard:hover {
-  border-color: #f79a2d;
-  box-shadow: 0 10px 26px rgba(27, 61, 90, 0.16) !important;
-}
-.pcard img {
-  box-shadow: none !important;
-}
-.pcard:hover img {
-  box-shadow: none !important;
-}
-.pcard .tag {
-  padding: 12px 2px 4px !important;
-  font-size: 15px !important;
-  text-align: left;
-}
-html[lang="ar"] .pcard .tag {
-  text-align: right !important;
-}
-.pcard .pblurb {
-  display: block;
-  padding: 0 2px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #5b6672;
-  font-weight: 400;
-  text-align: left;
-}
-html[lang="ar"] .pcard .pblurb {
-  text-align: right;
-  direction: rtl;
-}
-/* hero circle: sits between the photo and a cut-out of Hany, so it is really behind him */
-.hhero{overflow:hidden}
-.hhero .hab .rgb{position:absolute;z-index:1;border-radius:50%;pointer-events:none;
-  width:min(70vw,440px);height:min(70vw,440px);top:4%;left:calc(55% - min(70vw,440px)/2);
-  border:3px solid #f79a2d;background:radial-gradient(circle,rgba(247,154,45,.28),rgba(247,154,45,.06) 62%,transparent 70%);
-  box-shadow:0 0 60px rgba(247,154,45,.3);animation:rgbig 22s ease-in-out infinite}
-html[lang="ar"] .hhero .hab .rgb{left:calc(45% - min(70vw,440px)/2)}
-.hhero .hab img.mecut{z-index:2;pointer-events:none}
-@keyframes rgbig{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-18px,14px) scale(1.05)}66%{transform:translate(14px,-12px) scale(.96)}}
-@media (prefers-reduced-motion:reduce){.hhero .hab .rgb{animation:none}}
-.pcard .pmeta{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 2px;margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b6672}
-.pcard .pmeta b{font-weight:700;color:#5b6672}
-.pcard .pblurb{font-size:15px !important;padding-bottom:4px !important}
-.pcard .pcat{display:block;padding:12px 2px 0;font-size:12px;font-weight:700;color:#d97d0d;letter-spacing:.04em;text-align:left}
-html[lang="ar"] .pcard .pcat{text-align:right}
-.pcard img{border-radius:10px}
-
+/* Trial only. Hero and project cards follow the reference page (hany-magdy/) */
+:root{--t-orange:#f79a2d;--t-orange2:#e8891a;--t-muted:#5b6b7d;--t-line:#e7e0d6;--t-paper2:#f6f3ee}
+/* ---------- hero ---------- */
+.hhero{position:relative;overflow:hidden;background:#0f2538;color:#fff}
+.hhero .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;opacity:.92;animation:tmef 7s ease-in-out infinite;z-index:0;max-width:none}
+html[lang="ar"] .hhero .tbg{object-position:38% center}
+@keyframes tmef{0%,100%{transform:scaleX(var(--fx,1)) scale(1.06) translateY(0)}50%{transform:scaleX(var(--fx,1)) scale(1.06) translateY(-8px)}}
+.hhero .tshade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(10,25,40,.88) 0%,rgba(10,25,40,.55) 52%,rgba(10,25,40,.15) 100%)}
+html[lang="ar"] .hhero .tshade{background:linear-gradient(-90deg,rgba(10,25,40,.88) 0%,rgba(10,25,40,.55) 52%,rgba(10,25,40,.15) 100%)}
+.hhero .rgs{z-index:1}
+.hhero .hab{position:static !important;z-index:auto !important;display:block !important;background:transparent !important;overflow:visible !important;padding:0 !important;margin:0 auto !important;max-width:1180px;min-height:0 !important;height:auto !important}
+.hhero .hab>img.me{display:none !important}
+.hhero .hab>div{position:relative;z-index:2;max-width:640px;width:auto !important;padding:72px 20px 56px !important;margin:0 !important}
+html[lang="ar"] .hhero .hab>div{margin-left:auto !important}
+.hhero .scl{z-index:3}
+@media (max-width:640px){.hhero .hab>div{padding:52px 20px 40px !important}}
+@media (prefers-reduced-motion:reduce){.hhero .tbg{animation:none;transform:scaleX(var(--fx,1)) scale(1.06)}}
+/* ---------- cards ---------- */
+#hwork,#work .pgrid{}
+.pgrid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:20px !important}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr 1fr !important}}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr !important}}
+.pcard{display:block !important;background:#fff !important;border:1px solid var(--t-line) !important;border-radius:18px !important;overflow:hidden !important;padding:0 !important;box-shadow:none !important;text-align:start;transform:none !important}
+.pcard:after{display:none !important}
+.pcard>img{width:100% !important;height:auto !important;aspect-ratio:4/3;object-fit:contain !important;background:#dfe6ec;border-radius:0 !important;box-shadow:none !important;transform:none !important;display:block}
+.pcard>.tag,.pcard>em,.pcard>.csb{display:none !important}
+.pcard .pad{display:block;padding:16px 18px 18px;text-align:start}
+.pcard .ptag{display:block;font:600 13px Poppins,"Helvetica Neue",Arial,sans-serif;color:var(--t-orange2);letter-spacing:.02em}
+.pcard .ptit{display:block;margin:4px 0 6px;font:700 20px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1a2330}
+.pcard .pblurb{display:block;margin:0;color:var(--t-muted);font-size:15px;line-height:1.5;font-weight:400}
+.pcard .pmeta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:700 12px Poppins,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--t-muted)}
+html[lang="ar"] .pcard .pad,html[lang="ar"] .pcard .pad *{text-align:right;direction:rtl}
+html[lang="ar"] .pcard .pmeta{letter-spacing:0;text-transform:none;font-size:13px}
+.pcard:hover{border-color:var(--t-orange) !important}
+#hwork,.v-work>section,#work{background:var(--t-paper2)}
+@media (max-width:640px){.hhero .tbg{object-position:42% center}html[lang="ar"] .hhero .tbg{object-position:58% center}}
