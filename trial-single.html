@@ -160,7 +160,7 @@ section{padding:72px 0}
 /* about — mirrors his original site's About section: navy band, photo beside the text, orange label + subtitle, big serif name */
 #about{background:var(--navy);color:#fff;padding:0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center;padding:clamp(48px,7vw,80px) 0}
-.about-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.about-photo{display:flex;justify-content:center}.about-photo img{width:auto;max-width:100%;max-height:560px;aspect-ratio:3/4;object-fit:contain;border-radius:6px}
 .ab1{color:var(--orange);font-family:Poppins,"Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(20px,2.6vw,30px);line-height:1.1;margin:0 0 10px}
 .about-name{font-size:clamp(46px,6.5vw,76px);color:#fff;margin:0}
 .subt{color:var(--orange);font-family:Poppins,"Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(16px,2vw,24px);line-height:1.3;margin:14px 0 26px}
@@ -491,7 +491,7 @@ html,body{overflow-x:clip}
       <a class="btn btn-orange btn-pulse" href="#work"><span data-en="View the work" data-ar="شوف الشغل">View the work</span></a>
     </div>
     <div class="about-photo">
-      <img src="images/about.jpg" alt="Hany Magdy" loading="lazy">
+      <img src="images/hany-band-b.jpg" alt="Hany Magdy" loading="lazy" decoding="async">
     </div>
   </div></div></section>
 
